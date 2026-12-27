@@ -7,7 +7,7 @@
 <style>
   :root{
     --bg:#05070a; --bg2:#0a0e14; --panel:#0d131c; --panel2:#111927;
-    --ink:#cfe3ff; --dim:#5d7088; --accent:#00ffd0; --accent2:#ff007a;
+    --ink:#cfe3ff; --dim:#6c829d; --accent:#00ffd0; --accent2:#ff007a;
     --warn:#ffb000; --grid:#16202e;
   }
   *{box-sizing:border-box; margin:0; padding:0}
@@ -19,57 +19,52 @@
   }
   h1{font:600 16px/1.2 inherit; letter-spacing:.04em; color:#fff; margin-bottom:2px}
   .sub{color:var(--dim); margin-bottom:12px}
-  .row{display:flex; gap:14px; flex-wrap:wrap; align-items:stretch}
   .card{background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1px solid var(--grid); border-radius:8px; padding:12px; min-width:0}
-  .grid{display:grid; gap:14px; grid-template-columns: 1fr 320px; grid-template-areas: "main side"; }
+  .grid{display:grid; gap:14px; grid-template-columns: 1fr 340px; grid-template-areas: "main side"; }
   @media (max-width:980px){ .grid{grid-template-columns:1fr; grid-template-areas:"main" "side"} }
   .main{grid-area:main; display:flex; flex-direction:column; gap:14px}
   .side{grid-area:side; display:flex; flex-direction:column; gap:14px}
-  .title-row{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .title-row{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap}
   .label{color:var(--dim); font-size:11px; letter-spacing:.08em; text-transform:uppercase}
-  canvas{display:block; width:100%; background:#06090f; border-radius:4px; image-rendering:pixelated}
-  .controls{display:grid; grid-template-columns: max-content 1fr max-content; gap:10px 14px; align-items:center}
+  canvas{display:block; width:100%; background:#06090f; border-radius:4px}
+  .controls{display:grid; grid-template-columns: max-content 1fr max-content; gap:10px 12px; align-items:center}
   .controls input[type=range]{width:100%; accent-color:var(--accent)}
-  .val{color:var(--accent); font-variant-numeric:tabular-nums; text-align:right; min-width:54px}
+  .val{color:var(--accent); font-variant-numeric:tabular-nums; text-align:right; min-width:56px}
   .btns{display:flex; gap:6px; flex-wrap:wrap}
   button{background:#0e1a2a; color:var(--ink); border:1px solid var(--grid); padding:7px 11px; border-radius:5px; cursor:pointer; font:inherit; letter-spacing:.03em}
   button:hover{border-color:var(--accent); color:var(--accent)}
   button.on{background:var(--accent); color:#001018; border-color:var(--accent); font-weight:700}
   button.warn{border-color:#3a2a00; color:var(--warn)}
   button.warn:hover{color:var(--warn); border-color:var(--warn)}
+  button.warn.on{background:var(--warn); color:#100a00; border-color:var(--warn)}
   .pills{display:flex; gap:6px; flex-wrap:wrap}
-  .pill{font-size:11px; padding:5px 9px; border-radius:999px; background:#0a141f; border:1px solid var(--grid); color:var(--dim); cursor:pointer; letter-spacing:.04em}
+  .pill{font-size:11px; padding:5px 9px; border-radius:999px; background:#0a141f; border:1px solid var(--grid); color:var(--dim); cursor:pointer; letter-spacing:.04em; user-select:none}
   .pill.on{background:var(--accent); color:#001018; border-color:var(--accent); font-weight:700}
   .meter{height:8px; border-radius:4px; background:#0a141f; overflow:hidden; position:relative}
-  .meter > i{display:block; height:100%; width:50%; background:linear-gradient(90deg,var(--accent2),var(--warn),var(--accent)); transition:width .08s linear}
+  .meter > i{display:block; height:100%; width:50%; background:linear-gradient(90deg,var(--accent2),var(--warn),var(--accent)); transition:width .06s linear}
   .hint{color:var(--dim); font-size:11px; margin-top:6px}
-  .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:11px; color:var(--dim)}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:11px; color:var(--dim); align-items:center}
   .legend i{display:inline-block; width:10px; height:2px; border-radius:1px; margin-right:5px; vertical-align:middle}
   .tag{display:inline-block; padding:2px 6px; border-radius:4px; font-size:10px; letter-spacing:.06em; background:#0a141f; color:var(--dim); border:1px solid var(--grid)}
   kbd{background:#0a141f; border:1px solid var(--grid); border-bottom-width:2px; border-radius:3px; padding:0 5px; font:inherit; font-size:11px; color:var(--accent)}
-  .badge{color:#001018; background:var(--accent); padding:1px 5px; border-radius:3px; font-size:10px; font-weight:700; letter-spacing:.06em}
-  .hcol{display:flex; flex-direction:column; gap:6px}
+  .badge{color:#001018; background:var(--accent); padding:2px 6px; border-radius:3px; font-size:10px; font-weight:700; letter-spacing:.06em}
   details{margin-top:4px}
   details summary{cursor:pointer; color:var(--dim); font-size:11px; letter-spacing:.06em}
   details summary:hover{color:var(--accent)}
   .mono-row{display:grid; grid-template-columns: 1fr 1fr; gap:10px}
-  .led{display:inline-block; width:8px; height:8px; border-radius:50%; background:#16202e; margin-right:5px; vertical-align:middle}
-  .led.green{background:var(--accent); box-shadow:0 0 8px var(--accent)}
-  .led.red{background:var(--accent2); box-shadow:0 0 8px var(--accent2)}
-  .led.amber{background:var(--warn); box-shadow:0 0 8px var(--warn)}
+  @media (max-width:640px){ .mono-row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
   <div class="title-row">
     <div>
       <h1>PHASE CANCELLATION VISUALIZER <span class="tag">PSYTRANCE / DARKPSY</span></h1>
-      <div class="sub">Hear and see what happens when kick &amp; bass sum with different phase / polarity / timing relationships.</div>
+      <div class="sub">Companion web demo for <code>fase-do-tono</code> — hear and see kick &amp; bass low-end phase summation in real time.</div>
     </div>
     <div class="legend">
       <span><i style="background:#ff007a"></i>Kick</span>
-      <span><i style="background:#00ffd0"></i>Bass</span>
+      <span><i style="background:#00ffd0"></i>Bass (processed)</span>
       <span><i style="background:#ffffff"></i>Sum (mono)</span>
-      <span><i style="background:#ffb000"></i>Polarity</span>
     </div>
   </div>
 
@@ -77,43 +72,43 @@
     <div class="main">
       <div class="card">
         <div class="title-row" style="margin-bottom:8px">
-          <span class="label">Waveform — kick / bass / sum</span>
+          <span class="label">Waveform — kick / bass / sum (sample-aligned)</span>
           <span class="legend">
-            <span class="badge" id="cancellationBadge">GOOD</span>
+            <span class="badge" id="cancellationBadge">IDLE</span>
             <span id="rmsReadout" class="tag">RMS sum: —</span>
           </span>
         </div>
-        <canvas id="scope" width="1100" height="220"></canvas>
-        <div class="hint">Top = kick. Middle = bass. Bottom = kick+bass summed to mono. Watch the sum thin out as phase cancels.</div>
+        <canvas id="scope" style="height:220px"></canvas>
+        <div class="hint">Top = kick. Middle = bass after polarity, all-pass phase rotation &amp; delay. Bottom = mono sum.</div>
       </div>
 
       <div class="card">
         <div class="title-row" style="margin-bottom:8px">
-          <span class="label">Spectrum — cancellation notches</span>
+          <span class="label">Spectrum (20 Hz – 2 kHz) — cancellation notches</span>
           <span class="legend"><span id="notchReadout" class="tag">deepest notch: —</span></span>
         </div>
-        <canvas id="spectrum" width="1100" height="180"></canvas>
-        <div class="hint">Red dashed = kick only. Cyan dashed = bass only. White = summed. Notches = frequencies cancelling.</div>
+        <canvas id="spectrum" style="height:180px"></canvas>
+        <div class="hint">Red dashed = kick. Cyan dashed = processed bass. White = mono sum.</div>
       </div>
 
       <div class="mono-row">
         <div class="card">
-          <div class="label" style="margin-bottom:8px">Phase scope (Lissajous)</div>
-          <canvas id="lissajous" width="520" height="180"></canvas>
-          <div class="hint">Kick vs bass samples. A straight diagonal = in phase. Vertical = 90°. Scatter = phase offset.</div>
+          <div class="label" style="margin-bottom:8px">Phase scope (Lissajous: Kick vs Bass)</div>
+          <canvas id="lissajous" style="height:180px"></canvas>
+          <div class="hint">Diagonal `/` = in phase. Diagonal `\` = inverted (180°). Circle/ellipse = 90°/270° offset.</div>
         </div>
         <div class="card">
-          <div class="label" style="margin-bottom:8px">Correlation meter</div>
+          <div class="label" style="margin-bottom:8px">Correlation meter (Zero-lag Pearson)</div>
           <div class="meter" style="margin-top:4px"><i id="corrBar"></i></div>
           <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--dim); margin-top:2px">
             <span>-1 anti</span><span>0 uncorrelated</span><span>+1 in-phase</span>
           </div>
           <div style="margin-top:14px">
-            <div class="label">Estimated phase diff (fundamental)</div>
-            <div style="font-size:22px; color:var(--accent); font-variant-numeric:tabular-nums" id="phaseDeg">0°</div>
+            <div class="label">Measured phase diff @ bass fundamental</div>
+            <div style="font-size:22px; color:var(--accent); font-variant-numeric:tabular-nums" id="phaseDeg">—</div>
           </div>
           <div style="margin-top:10px">
-            <div class="label">Mono fold headroom loss</div>
+            <div class="label">Mono sum gain vs loudest source</div>
             <div style="font-size:18px; color:var(--warn); font-variant-numeric:tabular-nums" id="headroomLoss">0.0 dB</div>
           </div>
         </div>
@@ -127,21 +122,22 @@
           <button id="playBtn" style="flex:1">▶ Play</button>
           <button id="soloKick">Solo kick</button>
           <button id="soloBass">Solo bass</button>
-          <button id="bypassSum" class="warn">Bypass phase</button>
+          <button id="bypassSum" class="warn">Bypass</button>
+          <button id="autoAlignBtn" title="Search lag &amp; polarity to maximize kick+bass correlation">Auto-Align</button>
         </div>
-        <div class="hint">Tip: <kbd>Space</kbd> play/stop · <kbd>K</kbd> solo kick · <kbd>B</kbd> solo bass · <kbd>P</kbd> bypass</div>
+        <div class="hint"><kbd>Space</kbd> play/stop · <kbd>K</kbd> solo kick · <kbd>B</kbd> solo bass · <kbd>P</kbd> bypass · <kbd>A</kbd> auto-align</div>
       </div>
 
       <div class="card">
-        <span class="label">Phase relationships</span>
+        <span class="label">Phase relationships (2nd-order all-pass)</span>
         <div class="pills" style="margin-top:8px" id="phasePills">
-          <span class="pill on" data-phase="0">In phase</span>
-          <span class="pill" data-phase="0.125">45°</span>
-          <span class="pill" data-phase="0.25">90°</span>
-          <span class="pill" data-phase="0.375">135°</span>
-          <span class="pill" data-phase="0.5">180° / polarity flip</span>
-          <span class="pill" data-phase="0.75">270°</span>
-          <span class="pill" data-phase="random">Random cycle</span>
+          <span class="pill on" data-phase="0">In phase (0°)</span>
+          <span class="pill" data-phase="45">45°</span>
+          <span class="pill" data-phase="90">90°</span>
+          <span class="pill" data-phase="135">135°</span>
+          <span class="pill" data-phase="180">180°</span>
+          <span class="pill" data-phase="270">270°</span>
+          <span class="pill" data-phase="random">Cycle</span>
         </div>
       </div>
 
@@ -152,16 +148,16 @@
           <span class="val" id="phaseVal">0°</span>
 
           <span class="label">Bass polarity</span>
-          <input id="polSlider" type="range" min="-1" max="1" step="2" value="1">
-          <span class="val" id="polVal">+</span>
+          <button id="polBtn" style="padding:4px 10px">+ Normal</button>
+          <span class="val" id="polVal">+1</span>
 
           <span class="label">Bass time offset</span>
           <input id="timeSlider" type="range" min="0" max="40" step="0.1" value="0">
-          <span class="val" id="timeVal">0.0ms</span>
+          <span class="val" id="timeVal">0.0 ms</span>
 
           <span class="label">Kick pitch (Hz)</span>
           <input id="kickPitch" type="range" min="35" max="90" step="1" value="55">
-          <span class="val" id="kickPitchVal">55</span>
+          <span class="val" id="kickPitchVal">55 Hz</span>
 
           <span class="label">Bass note</span>
           <input id="bassNote" type="range" min="0" max="12" step="1" value="0">
@@ -173,15 +169,19 @@
 
           <span class="label">Master volume</span>
           <input id="volSlider" type="range" min="0" max="1" step="0.01" value="0.7">
-          <span class="val" id="volVal">0.7</span>
+          <span class="val" id="volVal">0.70</span>
         </div>
       </div>
 
       <div class="card">
-        <span class="label">Kick character</span>
+        <span class="label">Groove &amp; Kick character</span>
+        <div class="pills" style="margin-top:8px" id="patternPills">
+          <span class="pill on" data-pattern="overlap">Direct overlap (K+B)</span>
+          <span class="pill" data-pattern="groove">Psy K-B-B-B groove</span>
+        </div>
         <div class="pills" style="margin-top:8px" id="kickPills">
           <span class="pill on" data-kick="darkpsy">Darkpsy punch</span>
-          <span class="pill" data-kick="fullon">Full-on</span>
+          <span class="pill" data-kick="fullon">Full-on tight</span>
           <span class="pill" data-kick="hihat">+ hi-hat tick</span>
         </div>
       </div>
@@ -196,13 +196,12 @@
       </div>
 
       <details open>
-        <summary>What am I hearing?</summary>
+        <summary>How the DSP math works</summary>
         <div class="hint" style="margin-top:8px; line-height:1.6">
-          In psytrance the kick and 16th-note bass share the same low register and are usually <b>mono'd</b> to the club.
-          When their fundamentals (and harmonics) meet with different <b>phase</b> (timing offset within a cycle) or
-          <b>polarity</b>, parts of the waveform add and parts subtract — that's phase cancellation. Result: a thinner,
-          quieter, hollow low end with comb-filter notches. Slide the phase to 180° and polarity -1 to hear the worst case:
-          the kick literally eats its own body.
+          A persistent Web Audio graph routes bass through polarity inversion, fractional delay, and a 2nd-order all-pass
+          filter tuned analytically so its phase shift at the selected bass fundamental equals the exact Phase Offset angle.
+          The Bass analyser taps <b>after</b> processing so waveforms, spectrum notches, Lissajous, zero-lag correlation,
+          and single-bin DFT phase difference all respond live.
         </div>
       </details>
     </div>
@@ -210,25 +209,124 @@
 
 <script>
 "use strict";
-/* ============================================================
-   Phase Cancellation Visualizer
-   - Synthesized psytrance/darkpsy kick + bass
-   - All-pass phase rotation, polarity flip, time offset
-   - Live scope (per-source + sum), spectrum, Lissajous, correlation
-   ============================================================ */
 
+// ============================================================
+// PURE DSP MATH HELPERS (also verifiable in Node via test-math.mjs)
+// ============================================================
+const ALLPASS_Q = 0.7071067811865476;
+
+/**
+ * Compute center frequency f0 of a 2nd-order Web Audio all-pass BiquadFilterNode
+ * with quality factor Q so that its phase response at targetHz equals -angleDeg.
+ * Returns { active: boolean, freq: number, q: number }.
+ */
+function solveAllpassForPhase(targetHz, angleDeg, q = ALLPASS_Q, sampleRate = 48000) {
+  const norm = ((angleDeg % 360) + 360) % 360;
+  if (norm < 0.5 || norm > 359.5) {
+    return { active: false, freq: targetHz, q };
+  }
+  if (Math.abs(norm - 180) < 0.05) {
+    return { active: true, freq: Math.min(Math.max(targetHz, 10), sampleRate * 0.45), q };
+  }
+  // Phase of 2nd-order all-pass: phi = -2 * atan2((f/f0)/Q, 1 - (f/f0)^2)
+  // Solve r / (Q * (1 - r^2)) = tan(theta / 2) for positive ratio r = targetHz / f0
+  const t = Math.tan((norm * Math.PI) / 360);
+  const qt = q * t;
+  // qt * r^2 + r - qt = 0  =>  positive root is (-1 + sqrt(1 + 4*(qt)^2)) / (2*qt) for t>0
+  // and (-1 - sqrt(1 + 4*(qt)^2)) / (2*qt) for t<0 (both simplify to (sqrt(1+4*qt^2) - sign(qt)) / (2*|qt|), wait: check signs!)
+  const disc = Math.sqrt(1 + 4 * qt * qt);
+  const r = qt > 0 ? (-1 + disc) / (2 * qt) : (-1 - disc) / (2 * qt);
+  const f0 = targetHz / Math.max(r, 1e-4);
+  return {
+    active: true,
+    freq: Math.min(Math.max(f0, 8), sampleRate * 0.45),
+    q,
+  };
+}
+
+/**
+ * Single-bin Hann-windowed DFT cross-spectral phase difference: arg(B(f) * conj(K(f))) in [-180, 180].
+ * Returns null if either signal has negligible energy at targetHz.
+ */
+function estimateFundamentalPhaseDeg(kickBuf, bassBuf, targetHz, sampleRate) {
+  const N = Math.min(kickBuf.length, bassBuf.length);
+  if (N < 16) return null;
+  const w = (2 * Math.PI * targetHz) / sampleRate;
+  let kr = 0, ki = 0, br = 0, bi = 0;
+  for (let i = 0; i < N; i++) {
+    const win = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (N - 1)));
+    const c = Math.cos(w * i) * win;
+    const s = -Math.sin(w * i) * win;
+    const kv = kickBuf[i];
+    const bv = bassBuf[i];
+    kr += kv * c; ki += kv * s;
+    br += bv * c; bi += bv * s;
+  }
+  const kMag2 = kr * kr + ki * ki;
+  const bMag2 = br * br + bi * bi;
+  if (kMag2 < 1e-6 || bMag2 < 1e-6) return null;
+  // B * conj(K) = (br + j*bi) * (kr - j*ki)
+  const re = br * kr + bi * ki;
+  const im = bi * kr - br * ki;
+  return (Math.atan2(im, re) * 180) / Math.PI;
+}
+
+/**
+ * Find delay (in samples within [0, maxLagSamples]) and polarity (+1/-1) that maximizes
+ * kick+bass alignment correlation (mirrors fase-do-tono's core concept).
+ */
+function findBestLagAndPolarity(kickBuf, bassBuf, maxLagSamples) {
+  const N = Math.min(kickBuf.length, bassBuf.length);
+  let bestScore = -Infinity;
+  let bestLag = 0;
+  let bestPol = 1;
+  // Mean removal for DC-immune correlation
+  let meanK = 0, meanB = 0;
+  for (let i = 0; i < N; i++) { meanK += kickBuf[i]; meanB += bassBuf[i]; }
+  meanK /= N; meanB /= N;
+
+  const limit = Math.min(maxLagSamples, Math.floor(N / 2));
+  for (let lag = 0; lag <= limit; lag++) {
+    let dot = 0, nk = 0, nb = 0;
+    const len = N - lag;
+    for (let i = 0; i < len; i++) {
+      const kv = kickBuf[i + lag] - meanK;
+      const bv = bassBuf[i] - meanB;
+      dot += kv * bv;
+      nk += kv * kv;
+      nb += bv * bv;
+    }
+    const denom = Math.sqrt(nk * nb);
+    if (denom < 1e-6) continue;
+    const corr = dot / denom;
+    if (Math.abs(corr) > bestScore) {
+      bestScore = Math.abs(corr);
+      bestLag = lag;
+      bestPol = corr >= 0 ? 1 : -1;
+    }
+  }
+  return { lagSamples: bestLag, polarity: bestPol, correlation: bestScore };
+}
+
+// ============================================================
+// APPLICATION STATE & PERSISTENT AUDIO GRAPH
+// ============================================================
 const AC = window.AudioContext || window.webkitAudioContext;
 let actx = null;
 let master = null;
 let analyserSum = null, analyserKick = null, analyserBass = null;
-let sumGain, kickGain, bassGain;          // routing
-let kickSrcBus, bassSrcBus;               // visual-only taps
+let sumGain = null, kickRawBus = null, kickSoloGain = null;
+let bassRawBus = null, bassPolGain = null, bassDelayNode = null;
+let bassAllpass = null, bassApWetGain = null, bassApDryGain = null;
+let bassProcWetGain = null, bassBypassDryGain = null, bassProcOut = null, bassSoloGain = null;
+let activeNodes = new Set();
+
 let running = false;
 let schedulerTimer = null;
-let nextKickTime = 0;
+let rafId = null;
+let nextStepTime = 0;
 let stepCount = 0;
 
-// ---- state ----
 const S = {
   phaseDeg: 0,
   polarity: 1,
@@ -239,15 +337,20 @@ const S = {
   vol: 0.7,
   kickKind: "darkpsy",
   bassKind: "fm",
-  solo: null,            // null | "kick" | "bass"
-  bypass: false,         // when true, apply no phase rotation/polarity
+  pattern: "overlap", // "overlap" (bass on all 16ths incl. kick hit) | "groove" (classic K-B-B-B)
+  solo: null,         // null | "kick" | "bass"
+  bypass: false,
   randomPhase: false,
 };
 
 const NOTES = ["A1","A#1","B1","C2","C#2","D2","D#2","E2","F2","F#2","G2","G#2","A2"];
-const A1_HZ = 55; // A1
+const A1_HZ = 55;
+const FFT_SIZE = 2048;
 
-// ---- canvas refs ----
+function currentBassHz() {
+  return A1_HZ * Math.pow(2, S.bassSemi / 12);
+}
+
 const cv = {
   scope: document.getElementById("scope"),
   spectrum: document.getElementById("spectrum"),
@@ -259,232 +362,290 @@ const ctx = {
   lissajous: cv.lissajous.getContext("2d"),
 };
 
-// resize canvases for crispness
-function fitCanvas(c){
+function fitCanvas(c) {
   const dpr = window.devicePixelRatio || 1;
   const r = c.getBoundingClientRect();
   c.width = Math.max(300, Math.floor(r.width * dpr));
   c.height = Math.max(120, Math.floor(r.height * dpr));
 }
-function fitAll(){ Object.values(cv).forEach(fitCanvas); }
+function fitAll() { Object.values(cv).forEach(fitCanvas); }
 window.addEventListener("resize", fitAll);
 
-// ============================================================
-// AUDIO ENGINE
-// ============================================================
-function initAudio(){
-  if(actx) return;
+function initAudio() {
+  if (actx) return;
   actx = new AC();
   master = actx.createGain();
   master.gain.value = S.vol;
   master.connect(actx.destination);
 
-  analyserSum = actx.createAnalyser(); analyserSum.fftSize = 4096; analyserSum.smoothingTimeConstant = 0.7;
-  analyserKick = actx.createAnalyser(); analyserKick.fftSize = 2048; analyserKick.smoothingTimeConstant = 0.6;
-  analyserBass = actx.createAnalyser(); analyserBass.fftSize = 2048; analyserBass.smoothingTimeConstant = 0.6;
+  // All 3 analysers share the exact same FFT size so waveforms and spectra match 1:1
+  analyserSum = actx.createAnalyser();
+  analyserSum.fftSize = FFT_SIZE;
+  analyserSum.smoothingTimeConstant = 0.65;
 
-  sumGain = actx.createGain(); sumGain.gain.value = 1;
+  analyserKick = actx.createAnalyser();
+  analyserKick.fftSize = FFT_SIZE;
+  analyserKick.smoothingTimeConstant = 0.65;
+
+  analyserBass = actx.createAnalyser();
+  analyserBass.fftSize = FFT_SIZE;
+  analyserBass.smoothingTimeConstant = 0.65;
+
+  sumGain = actx.createGain();
+  sumGain.gain.value = 1;
   sumGain.connect(analyserSum);
   analyserSum.connect(master);
 
-  kickGain = actx.createGain(); kickGain.gain.value = S.solo==="kick"?1:1;
-  kickSrcBus = actx.createGain(); kickSrcBus.connect(analyserKick);
-  bassGain = actx.createGain(); bassGain.gain.value = S.solo==="bass"?1:1;
-  bassSrcBus = actx.createGain(); bassSrcBus.connect(analyserBass);
+  // Persistent Kick bus
+  kickRawBus = actx.createGain();
+  kickSoloGain = actx.createGain();
+  kickRawBus.connect(analyserKick);
+  kickRawBus.connect(kickSoloGain);
+  kickSoloGain.connect(sumGain);
+
+  // Persistent Bass bus:
+  // bassRawBus ─┬─> bassPolGain -> bassDelayNode ─┬─> bassAllpass -> bassApWetGain ─┐
+  //             │                                 └─> bassApDryGain ────────────────┴─> bassProcWetGain ─┐
+  //             └─> bassBypassDryGain ─────────────────────────────────────────────────────────────────────┴─> bassProcOut
+  // bassProcOut -> analyserBass (post-processing!) AND bassSoloGain -> sumGain
+  bassRawBus = actx.createGain();
+  bassPolGain = actx.createGain();
+  bassDelayNode = actx.createDelay(0.1);
+  bassAllpass = actx.createBiquadFilter();
+  bassAllpass.type = "allpass";
+  bassApWetGain = actx.createGain();
+  bassApDryGain = actx.createGain();
+  bassProcWetGain = actx.createGain();
+  bassBypassDryGain = actx.createGain();
+  bassProcOut = actx.createGain();
+  bassSoloGain = actx.createGain();
+
+  bassRawBus.connect(bassPolGain);
+  bassPolGain.connect(bassDelayNode);
+  bassDelayNode.connect(bassAllpass);
+  bassAllpass.connect(bassApWetGain);
+  bassDelayNode.connect(bassApDryGain);
+  bassApWetGain.connect(bassProcWetGain);
+  bassApDryGain.connect(bassProcWetGain);
+
+  bassRawBus.connect(bassBypassDryGain);
+  bassProcWetGain.connect(bassProcOut);
+  bassBypassDryGain.connect(bassProcOut);
+
+  bassProcOut.connect(analyserBass);
+  bassProcOut.connect(bassSoloGain);
+  bassSoloGain.connect(sumGain);
+
+  updateAudioParams(true);
+  applySolo(true);
 }
 
-// phase rotation via all-pass cascade (2 cascaded biquads) - smooth, frequency-independent-ish near fundamental
-function makePhaseShifter(angleDeg){
-  // we implement as two allpass biquads with staggered freqs to approximate a broadband shift.
-  // For pure educational clarity we ALSO apply a direct delay-based phase offset on the bass path.
-  const a = actx.createBiquadFilter(); a.type="allpass";
-  const b = actx.createBiquadFilter(); b.type="allpass";
-  // placing them near bass fundamental gives a strong shift at that freq
-  const f = A1_HZ * Math.pow(2, S.bassSemi/12);
-  a.frequency.value = f * 0.7;
-  b.frequency.value = f * 1.4;
-  a.Q.value = 0.7; b.Q.value = 0.7;
-  a.connect(b);
-  return { in:a, out:b };
-}
+function updateAudioParams(immediate = false) {
+  if (!actx) return;
+  const now = actx.currentTime;
+  const tc = immediate ? 0.001 : 0.015;
 
-// KICK synth -------------------------------------------------
-function playKick(t){
-  const kind = S.kickKind;
-  // body
-  const osc = actx.createOscillator();
-  const osc2 = actx.createOscillator();
-  const g = actx.createGain();
-  const click = actx.createOscillator();
-  const clickG = actx.createGain();
+  bassPolGain.gain.setTargetAtTime(S.polarity, now, tc);
+  bassDelayNode.delayTime.setTargetAtTime(S.timeMs / 1000, now, tc);
 
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(S.kickPitch*2.2, t);
-  osc.frequency.exponentialRampToValueAtTime(S.kickPitch*0.55, t+0.08);
-  osc.frequency.exponentialRampToValueAtTime(S.kickPitch*0.5, t+0.35);
-
-  osc2.type = "triangle";
-  osc2.frequency.setValueAtTime(S.kickPitch*1.0, t);
-  osc2.frequency.exponentialRampToValueAtTime(S.kickPitch*0.5, t+0.1);
-
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(1.0, t+0.004);
-  g.gain.exponentialRampToValueAtTime(0.45, t+0.07);
-  g.gain.exponentialRampToValueAtTime(0.0001, t+0.42);
-
-  osc.connect(g); osc2.connect(g);
-
-  // click transient
-  click.type = "square"; click.frequency.value = 1800;
-  clickG.gain.setValueAtTime(0.0001, t);
-  clickG.gain.exponentialRampToValueAtTime(kind==="hihat"?0.5:0.25, t+0.001);
-  clickG.gain.exponentialRampToValueAtTime(0.0001, t+0.03);
-  click.connect(clickG);
-
-  // hi-hat tick (noise burst) for the "hihat" preset
-  let hatG, hat;
-  if(kind==="hihat"){
-    const buf = noiseBuffer(0.05);
-    hat = actx.createBufferSource(); hat.buffer = buf;
-    const hp = actx.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=7000;
-    hatG = actx.createGain();
-    hatG.gain.setValueAtTime(0.0001, t+0.005);
-    hatG.gain.exponentialRampToValueAtTime(0.35, t+0.008);
-    hatG.gain.exponentialRampToValueAtTime(0.0001, t+0.06);
-    hat.connect(hp); hp.connect(hatG); hat.start(t+0.005); hat.stop(t+0.08);
-  }
-
-  // route kick -> source bus (always clean) and -> sum
-  const out = actx.createGain();
-  g.connect(out); clickG.connect(out);
-  if(hatG) hatG.connect(out);
-
-  // clean tap for analyser
-  out.connect(kickSrcBus);
-
-  // path to sum (subject to phase processing only when not bypassed)
-  if(S.bypass){
-    out.connect(kickGain);
+  const ap = solveAllpassForPhase(currentBassHz(), S.phaseDeg, ALLPASS_Q, actx.sampleRate);
+  if (ap.active) {
+    bassAllpass.frequency.setTargetAtTime(ap.freq, now, tc);
+    bassAllpass.Q.setTargetAtTime(ap.q, now, tc);
+    bassApWetGain.gain.setTargetAtTime(1, now, tc);
+    bassApDryGain.gain.setTargetAtTime(0, now, tc);
   } else {
-    // kick stays as reference (no rotation). We rotate bass relative to kick.
-    out.connect(kickGain);
+    bassApWetGain.gain.setTargetAtTime(0, now, tc);
+    bassApDryGain.gain.setTargetAtTime(1, now, tc);
   }
-  kickGain.connect(sumGain);
 
-  osc.start(t); osc2.start(t); click.start(t);
-  osc.stop(t+0.5); osc2.stop(t+0.5); click.stop(t+0.06);
+  bassProcWetGain.gain.setTargetAtTime(S.bypass ? 0 : 1, now, tc);
+  bassBypassDryGain.gain.setTargetAtTime(S.bypass ? 1 : 0, now, tc);
 }
 
-// BASS synth (16th notes) -----------------------------------
-function playBass(t){
-  const kind = S.bassKind;
-  const f = A1_HZ * Math.pow(2, S.bassSemi/12);
-  const dur = (60/S.bpm/4) * 0.92; // 16th note, slightly short for groove
-  const g = actx.createGain();
-  let osc, oscB, filt;
-
-  if(kind==="fm"){
-    osc = actx.createOscillator(); osc.type="sawtooth"; osc.frequency.value = f;
-    oscB = actx.createOscillator(); oscB.type="sine"; oscB.frequency.value = f*2;
-    const modG = actx.createGain(); modG.gain.value = f*1.6;
-    oscB.connect(modG); modG.connect(osc.frequency);
-    filt = actx.createBiquadFilter(); filt.type="lowpass";
-    filt.frequency.setValueAtTime(900, t);
-    filt.frequency.exponentialRampToValueAtTime(280, t+dur);
-    filt.Q.value = 7;
-    osc.connect(filt);
-  } else if(kind==="saw"){
-    osc = actx.createOscillator(); osc.type="sawtooth"; osc.frequency.value = f;
-    filt = actx.createBiquadFilter(); filt.type="lowpass";
-    filt.frequency.value = 600; filt.Q.value = 4;
-    osc.connect(filt);
-  } else { // sub
-    osc = actx.createOscillator(); osc.type="sine"; osc.frequency.value = f;
-    filt = actx.createGain(); filt.gain.value = 1;
-    osc.connect(filt);
-  }
-
-  // amp env: pluck
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(0.9, t+0.006);
-  g.gain.exponentialRampToValueAtTime(0.5, t+dur*0.6);
-  g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
-  filt.connect(g);
-
-  // bass processing chain (when not bypassed)
-  const out = actx.createGain();
-  g.connect(out);
-
-  // clean tap
-  out.connect(bassSrcBus);
-
-  // phase path
-  if(!S.bypass){
-    // 1) polarity
-    if(S.polarity === -1){
-      const inv = actx.createGain(); inv.gain.value = -1;
-      out.connect(inv); inv.connect(bassGain);
-    } else {
-      out.connect(bassGain);
-    }
-    // 2) phase rotation via allpass cascade
-    const shift = makePhaseShifter(S.phaseDeg);
-    bassGain.disconnect();
-    bassGain.connect(shift.in);
-    shift.out.connect(sumGain);
-    // 3) time offset (delay)
-    if(S.timeMs > 0){
-      const d = actx.createDelay(); d.delayTime.value = S.timeMs/1000;
-      bassGain.disconnect();
-      bassGain.connect(d); d.connect(shift.in);
-    }
-  } else {
-    out.connect(bassGain); bassGain.connect(sumGain);
-  }
-
-  osc.start(t);
-  if(oscB) oscB.start(t);
-  osc.stop(t+dur+0.02);
-  if(oscB) oscB.stop(t+dur+0.02);
+function applySolo(immediate = false) {
+  if (!actx) return;
+  const now = actx.currentTime;
+  const tc = immediate ? 0.001 : 0.015;
+  kickSoloGain.gain.setTargetAtTime(S.solo === "bass" ? 0 : 1, now, tc);
+  bassSoloGain.gain.setTargetAtTime(S.solo === "kick" ? 0 : 1, now, tc);
 }
 
-// helper: noise buffer for hi-hat
-function noiseBuffer(sec){
-  const len = Math.floor(actx.sampleRate*sec);
-  const buf = actx.createBuffer(1,len,actx.sampleRate);
+function trackNode(node) {
+  activeNodes.add(node);
+  node.onended = () => activeNodes.delete(node);
+  return node;
+}
+
+let cachedNoiseBuf = null;
+function getNoiseBuffer() {
+  if (cachedNoiseBuf && cachedNoiseBuf.sampleRate === actx.sampleRate) return cachedNoiseBuf;
+  const len = Math.floor(actx.sampleRate * 0.08);
+  const buf = actx.createBuffer(1, len, actx.sampleRate);
   const d = buf.getChannelData(0);
-  for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  cachedNoiseBuf = buf;
   return buf;
 }
 
 // ============================================================
-// SCHEDULER (lookahead)
+// SYNTHESIS VOICES
 // ============================================================
-function scheduler(){
-  const spb = 60 / S.bpm;            // seconds per beat
-  const sixteenth = spb / 4;          // seconds per 16th
-  const lookahead = 0.12;             // 120ms
-  while(nextKickTime < actx.currentTime + lookahead){
-    const t = nextKickTime;
+function playKick(t) {
+  const kind = S.kickKind;
+  const isFullon = kind === "fullon";
+  const osc = trackNode(actx.createOscillator());
+  const osc2 = trackNode(actx.createOscillator());
+  const g = actx.createGain();
+  const click = trackNode(actx.createOscillator());
+  const clickG = actx.createGain();
 
-    // Kick on every beat (4 per bar). Bass on every 16th.
-    const beat = stepCount % 4;
-    if(beat === 0) playKick(t);
+  osc.type = "sine";
+  if (isFullon) {
+    // Tighter, punchier full-on pitch sweep & decay
+    osc.frequency.setValueAtTime(S.kickPitch * 3.4, t);
+    osc.frequency.exponentialRampToValueAtTime(S.kickPitch * 1.0, t + 0.042);
+    osc.frequency.exponentialRampToValueAtTime(S.kickPitch * 0.85, t + 0.24);
+  } else {
+    // Deeper darkpsy sub kick
+    osc.frequency.setValueAtTime(S.kickPitch * 2.4, t);
+    osc.frequency.exponentialRampToValueAtTime(S.kickPitch * 1.0, t + 0.075);
+    osc.frequency.exponentialRampToValueAtTime(S.kickPitch * 0.92, t + 0.36);
+  }
 
-    // bass on every 16th (classic psy groove) — skip the kick hit's first 16th for groove
-    const sixteenthIndex = stepCount % 16;
-    const playBassThisStep = !(sixteenthIndex === 0); // kick on 0, bass on off-16ths
-    if(playBassThisStep) playBass(t);
+  osc2.type = isFullon ? "sine" : "triangle";
+  osc2.frequency.setValueAtTime(S.kickPitch * (isFullon ? 2.0 : 1.0), t);
+  osc2.frequency.exponentialRampToValueAtTime(S.kickPitch * (isFullon ? 1.0 : 0.92), t + 0.09);
 
-    // optional random phase cycling for "shows the cycle" preset
-    if(S.randomPhase){
-      S.phaseDeg = (S.phaseDeg + 7) % 360;
+  const decayEnd = isFullon ? 0.28 : 0.40;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.95, t + 0.003);
+  g.gain.exponentialRampToValueAtTime(isFullon ? 0.32 : 0.50, t + 0.065);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + decayEnd);
+
+  const subMix = actx.createGain();
+  subMix.gain.value = isFullon ? 0.25 : 0.35;
+  osc.connect(g);
+  osc2.connect(subMix);
+  subMix.connect(g);
+
+  // Click transient
+  click.type = isFullon ? "triangle" : "square";
+  click.frequency.setValueAtTime(isFullon ? 3200 : 1800, t);
+  click.frequency.exponentialRampToValueAtTime(isFullon ? 650 : 400, t + 0.02);
+  clickG.gain.setValueAtTime(0.0001, t);
+  clickG.gain.exponentialRampToValueAtTime(kind === "hihat" ? 0.42 : (isFullon ? 0.34 : 0.22), t + 0.001);
+  clickG.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
+  click.connect(clickG);
+
+  const out = actx.createGain();
+  g.connect(out);
+  clickG.connect(out);
+
+  if (kind === "hihat") {
+    const hat = trackNode(actx.createBufferSource());
+    hat.buffer = getNoiseBuffer();
+    const hp = actx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 7500;
+    const hatG = actx.createGain();
+    hatG.gain.setValueAtTime(0.0001, t + 0.004);
+    hatG.gain.exponentialRampToValueAtTime(0.32, t + 0.007);
+    hatG.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+    hat.connect(hp);
+    hp.connect(hatG);
+    hatG.connect(out);
+    hat.start(t + 0.004);
+    hat.stop(t + 0.07);
+  }
+
+  out.connect(kickRawBus);
+  osc.start(t); osc2.start(t); click.start(t);
+  osc.stop(t + decayEnd + 0.03);
+  osc2.stop(t + decayEnd + 0.03);
+  click.stop(t + 0.04);
+}
+
+function playBass(t) {
+  const kind = S.bassKind;
+  const f = currentBassHz();
+  const dur = (60 / S.bpm / 4) * 0.90;
+  const g = actx.createGain();
+  let osc, oscB = null, filt;
+
+  if (kind === "fm") {
+    osc = trackNode(actx.createOscillator());
+    osc.type = "sawtooth";
+    osc.frequency.value = f;
+    oscB = trackNode(actx.createOscillator());
+    oscB.type = "sine";
+    oscB.frequency.value = f * 2;
+    const modG = actx.createGain();
+    modG.gain.value = f * 1.4;
+    oscB.connect(modG);
+    modG.connect(osc.frequency);
+    filt = actx.createBiquadFilter();
+    filt.type = "lowpass";
+    filt.frequency.setValueAtTime(900, t);
+    filt.frequency.exponentialRampToValueAtTime(260, t + dur);
+    filt.Q.value = 6;
+    osc.connect(filt);
+  } else if (kind === "saw") {
+    osc = trackNode(actx.createOscillator());
+    osc.type = "sawtooth";
+    osc.frequency.value = f;
+    filt = actx.createBiquadFilter();
+    filt.type = "lowpass";
+    filt.frequency.setValueAtTime(650, t);
+    filt.frequency.exponentialRampToValueAtTime(240, t + dur);
+    filt.Q.value = 4;
+    osc.connect(filt);
+  } else {
+    osc = trackNode(actx.createOscillator());
+    osc.type = "sine";
+    osc.frequency.value = f;
+    filt = actx.createGain();
+    filt.gain.value = 1;
+    osc.connect(filt);
+  }
+
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.85, t + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.50, t + dur * 0.6);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  filt.connect(g);
+  g.connect(bassRawBus);
+
+  osc.start(t);
+  if (oscB) oscB.start(t);
+  osc.stop(t + dur + 0.02);
+  if (oscB) oscB.stop(t + dur + 0.02);
+}
+
+// ============================================================
+// SCHEDULER
+// ============================================================
+function scheduler() {
+  if (!running) return;
+  const sixteenth = 60 / S.bpm / 4;
+  const lookahead = 0.10;
+  while (nextStepTime < actx.currentTime + lookahead) {
+    const t = nextStepTime;
+    const stepInBeat = stepCount % 4;
+    if (stepInBeat === 0) playKick(t);
+
+    const playBassThisStep = S.pattern === "overlap" ? true : stepInBeat !== 0;
+    if (playBassThisStep) playBass(t);
+
+    if (S.randomPhase) {
+      S.phaseDeg = (S.phaseDeg + 6) % 360;
       document.getElementById("phaseSlider").value = Math.round(S.phaseDeg);
-      document.getElementById("phaseVal").textContent = Math.round(S.phaseDeg)+"°";
+      document.getElementById("phaseVal").textContent = Math.round(S.phaseDeg) + "°";
+      updateAudioParams();
     }
 
     stepCount++;
-    nextKickTime += sixteenth;
+    nextStepTime += sixteenth;
   }
   schedulerTimer = setTimeout(scheduler, 25);
 }
@@ -492,37 +653,61 @@ function scheduler(){
 // ============================================================
 // TRANSPORT
 // ============================================================
-async function start(){
+async function start() {
   initAudio();
-  if(actx.state==="suspended") await actx.resume();
+  if (actx.state === "suspended") await actx.resume();
+  master.gain.cancelScheduledValues(actx.currentTime);
+  master.gain.setValueAtTime(S.vol, actx.currentTime);
   running = true;
   stepCount = 0;
-  nextKickTime = actx.currentTime + 0.05;
+  nextStepTime = actx.currentTime + 0.04;
   scheduler();
   document.getElementById("playBtn").textContent = "■ Stop";
   document.getElementById("playBtn").classList.add("on");
   fitAll();
   draw();
 }
-function stop(){
+
+function stop() {
   running = false;
-  if(schedulerTimer){ clearTimeout(schedulerTimer); schedulerTimer=null; }
-  if(actx) actx.suspend?.();
+  if (schedulerTimer) { clearTimeout(schedulerTimer); schedulerTimer = null; }
+  if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  if (actx) {
+    const now = actx.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setTargetAtTime(0, now, 0.01);
+    for (const node of activeNodes) {
+      try { node.stop(now + 0.02); } catch (_) {}
+    }
+    activeNodes.clear();
+  }
   document.getElementById("playBtn").textContent = "▶ Play";
   document.getElementById("playBtn").classList.remove("on");
 }
 
 // ============================================================
-// VISUALIZATION
+// VISUALIZATION (fixed ring buffer for Lissajous, DPR-scaled)
 // ============================================================
-const scopeData = { k:new Float32Array(2048), b:new Float32Array(2048), s:new Float32Array(2048) };
-const freqData = { k:new Uint8Array(1024), b:new Uint8Array(1024), s:new Uint8Array(1024) };
-let lissaPoints = [];
-const LISSA_MAX = 1200;
+const scopeData = {
+  k: new Float32Array(FFT_SIZE),
+  b: new Float32Array(FFT_SIZE),
+  s: new Float32Array(FFT_SIZE),
+};
+const freqData = {
+  k: new Uint8Array(FFT_SIZE / 2),
+  b: new Uint8Array(FFT_SIZE / 2),
+  s: new Uint8Array(FFT_SIZE / 2),
+};
 
-function draw(){
-  if(!running){ return; }
-  requestAnimationFrame(draw);
+const LISSA_MAX = 1024;
+const lissaX = new Float32Array(LISSA_MAX);
+const lissaY = new Float32Array(LISSA_MAX);
+let lissaWrite = 0;
+let lissaCount = 0;
+
+function draw() {
+  if (!running) return;
+  rafId = requestAnimationFrame(draw);
 
   analyserKick.getFloatTimeDomainData(scopeData.k);
   analyserBass.getFloatTimeDomainData(scopeData.b);
@@ -534,266 +719,359 @@ function draw(){
   drawScope();
   drawSpectrum();
   drawLissajous();
-  updateCorrelation();
+  updateMetrics();
 }
 
-function drawScope(){
+function drawScope() {
   const c = cv.scope, x = ctx.scope;
   const W = c.width, H = c.height;
-  x.fillStyle = "#06090f"; x.fillRect(0,0,W,H);
+  const dpr = window.devicePixelRatio || 1;
+  x.fillStyle = "#06090f";
+  x.fillRect(0, 0, W, H);
 
-  // grid
-  x.strokeStyle = "#0e1622"; x.lineWidth = 1;
-  for(let i=0;i<=8;i++){ const p = W*i/8; x.beginPath(); x.moveTo(p,0); x.lineTo(p,H); x.stroke(); }
-  x.strokeStyle = "#0a121c";
-  for(let r=1;r<3;r++){ const p = H*r/3; x.beginPath(); x.moveTo(0,p); x.lineTo(W,p); x.stroke(); }
+  x.strokeStyle = "#0e1622";
+  x.lineWidth = Math.max(1, dpr * 0.8);
+  for (let i = 0; i <= 8; i++) {
+    const p = (W * i) / 8;
+    x.beginPath(); x.moveTo(p, 0); x.lineTo(p, H); x.stroke();
+  }
+  x.strokeStyle = "#121d2c";
+  for (let r = 1; r < 3; r++) {
+    const p = (H * r) / 3;
+    x.beginPath(); x.moveTo(0, p); x.lineTo(W, p); x.stroke();
+  }
 
-  const third = H/3;
-  const drawTrace = (arr, color, yOff, scale=1)=>{
-    x.strokeStyle = color; x.lineWidth = 1.6;
+  const third = H / 3;
+  const drawTrace = (arr, color, yOff, gain = 1) => {
+    x.strokeStyle = color;
+    x.lineWidth = 1.4 * dpr;
     x.beginPath();
     const N = arr.length;
-    for(let i=0;i<N;i++){
-      const px = (i/(N-1))*W;
-      const py = yOff + (1 - (arr[i]*0.5*scale + 0.5))*third*0.9 + third*0.05;
-      if(i===0) x.moveTo(px,py); else x.lineTo(px,py);
+    for (let i = 0; i < N; i++) {
+      const px = (i / (N - 1)) * W;
+      const py = yOff + (1 - (arr[i] * 0.45 * gain + 0.5)) * third * 0.88 + third * 0.06;
+      if (i === 0) x.moveTo(px, py); else x.lineTo(px, py);
     }
     x.stroke();
   };
 
-  drawTrace(scopeData.k, "#ff007a", 0);            // kick
-  drawTrace(scopeData.b, "#00ffd0", third);         // bass
-  drawTrace(scopeData.s, "#ffffff", third*2, 1);    // sum
+  drawTrace(scopeData.k, "#ff007a", 0);
+  drawTrace(scopeData.b, "#00ffd0", third);
+  drawTrace(scopeData.s, "#ffffff", third * 2, 0.75);
 
-  // labels
-  x.fillStyle = "#5d7088"; x.font = "11px monospace";
-  x.fillText("KICK", 8, 14);
-  x.fillText("BASS", 8, third+14);
-  x.fillText("SUM (mono)", 8, third*2+14);
+  x.fillStyle = "#6c829d";
+  x.font = `${Math.round(11 * dpr)}px monospace`;
+  x.fillText("KICK", 8 * dpr, 14 * dpr);
+  x.fillText("BASS (PROCESSED)", 8 * dpr, third + 14 * dpr);
+  x.fillText("SUM (MONO)", 8 * dpr, third * 2 + 14 * dpr);
 }
 
-function drawSpectrum(){
+function drawSpectrum() {
   const c = cv.spectrum, x = ctx.spectrum;
   const W = c.width, H = c.height;
-  x.fillStyle = "#06090f"; x.fillRect(0,0,W,H);
+  const dpr = window.devicePixelRatio || 1;
+  x.fillStyle = "#06090f";
+  x.fillRect(0, 0, W, H);
 
-  // log-ish freq scale, show up to ~2kHz
   const sr = actx ? actx.sampleRate : 48000;
-  const binHz = sr / 2 / freqData.s.length;
+  const binHz = sr / FFT_SIZE;
+  const minHz = 20;
   const maxHz = 2000;
-  const maxBin = Math.min(freqData.s.length-1, Math.floor(maxHz/binHz));
+  const logMin = Math.log10(minHz);
+  const logSpan = Math.log10(maxHz) - logMin;
+  const freqToX = (hz) => ((Math.log10(Math.max(hz, minHz)) - logMin) / logSpan) * W;
 
-  // grid
+  const minBin = Math.max(1, Math.floor(minHz / binHz));
+  const maxBin = Math.min(freqData.s.length - 1, Math.ceil(maxHz / binHz));
+
+  // Frequency grid lines
   x.strokeStyle = "#0e1622";
-  for(let i=0;i<=8;i++){ const p=W*i/8; x.beginPath(); x.moveTo(p,0); x.lineTo(p,H); x.stroke(); }
+  x.lineWidth = Math.max(1, dpr * 0.8);
+  [30, 50, 100, 200, 500, 1000, 2000].forEach((hz) => {
+    const px = freqToX(hz);
+    x.beginPath(); x.moveTo(px, 0); x.lineTo(px, H); x.stroke();
+  });
 
-  const drawSpec = (arr, color, dash)=>{
-    x.strokeStyle = color; x.lineWidth = 1.4;
-    if(dash) x.setLineDash([4,4]); else x.setLineDash([]);
+  const drawSpec = (arr, color, dash) => {
+    x.strokeStyle = color;
+    x.lineWidth = 1.4 * dpr;
+    x.setLineDash(dash ? [4 * dpr, 4 * dpr] : []);
     x.beginPath();
-    for(let i=1;i<=maxBin;i++){
-      const px = (Math.log10(i*binHz)/Math.log10(maxHz))*W;
-      const py = H - (arr[i]/255)*H*0.95 - 2;
-      if(i===1) x.moveTo(px,py); else x.lineTo(px,py);
+    let started = false;
+    for (let i = minBin; i <= maxBin; i++) {
+      const hz = i * binHz;
+      if (hz < minHz) continue;
+      const px = freqToX(hz);
+      const py = H - (arr[i] / 255) * (H - 18 * dpr) - 14 * dpr;
+      if (!started) { x.moveTo(px, py); started = true; }
+      else x.lineTo(px, py);
     }
     x.stroke();
     x.setLineDash([]);
   };
+
   drawSpec(freqData.k, "#ff007a", true);
   drawSpec(freqData.b, "#00ffd0", true);
   drawSpec(freqData.s, "#ffffff", false);
 
-  // find deepest notch in summed spectrum relative to max(k,b)
+  // Deepest cancellation notch in 30–500 Hz low-end zone where both kick and bass overlap
   let deepestDb = 0, deepestHz = 0;
-  for(let i=2;i<maxBin;i++){
+  const notchMinBin = Math.max(1, Math.floor(30 / binHz));
+  const notchMaxBin = Math.min(maxBin, Math.ceil(500 / binHz));
+  for (let i = notchMinBin; i <= notchMaxBin; i++) {
     const ks = freqData.k[i], bs = freqData.b[i], ss = freqData.s[i];
-    if(ks<8 && bs<8) continue;
-    const refMax = Math.max(ks,bs);
-    if(refMax<10) continue;
-    // dB difference
-    const ratio = ss / Math.max(refMax,1);
-    const db = 20*Math.log10(Math.max(ratio,1e-3));
-    if(db < deepestDb){ deepestDb = db; deepestHz = i*binHz; }
+    if (ks < 20 || bs < 20) continue;
+    const refMax = Math.max(ks, bs);
+    const db = 20 * Math.log10(Math.max(ss / refMax, 1e-3));
+    if (db < deepestDb) { deepestDb = db; deepestHz = i * binHz; }
   }
   document.getElementById("notchReadout").textContent =
-    "deepest notch: " + (deepestDb< -2 ? deepestDb.toFixed(1)+" dB @ "+Math.round(deepestHz)+"Hz" : "none significant");
+    "deepest notch: " + (deepestDb < -2 ? `${deepestDb.toFixed(1)} dB @ ${Math.round(deepestHz)} Hz` : "none significant");
 
-  // freq labels
-  x.fillStyle = "#5d7088"; x.font = "10px monospace";
-  [50,100,200,500,1000,2000].forEach(hz=>{
-    const px = (Math.log10(hz)/Math.log10(maxHz))*W;
-    x.fillText(hz+"", px+2, H-4);
+  x.fillStyle = "#6c829d";
+  x.font = `${Math.round(10 * dpr)}px monospace`;
+  [30, 50, 100, 200, 500, 1000, 2000].forEach((hz) => {
+    const px = freqToX(hz);
+    x.fillText(hz >= 1000 ? `${hz / 1000}k` : `${hz}`, Math.min(px + 2 * dpr, W - 26 * dpr), H - 3 * dpr);
   });
 }
 
-function drawLissajous(){
+function drawLissajous() {
   const c = cv.lissajous, x = ctx.lissajous;
   const W = c.width, H = c.height;
-  x.fillStyle = "#06090f"; x.fillRect(0,0,W,H);
+  const dpr = window.devicePixelRatio || 1;
+  x.fillStyle = "#06090f";
+  x.fillRect(0, 0, W, H);
 
-  // accumulate points from current buffers
-  const N = Math.min(scopeData.k.length, scopeData.b.length);
-  for(let i=0;i<N;i+=2){
-    lissaPoints.push([scopeData.k[i], scopeData.b[i]]);
-    if(lissaPoints.length>LISSA_MAX) lissaPoints.shift();
+  const N = scopeData.k.length;
+  for (let i = 0; i < N; i += 4) {
+    lissaX[lissaWrite] = scopeData.b[i];
+    lissaY[lissaWrite] = scopeData.k[i];
+    lissaWrite = (lissaWrite + 1) % LISSA_MAX;
+    if (lissaCount < LISSA_MAX) lissaCount++;
   }
 
-  // axes
-  x.strokeStyle = "#0e1622"; x.lineWidth=1;
-  x.beginPath(); x.moveTo(W/2,0); x.lineTo(W/2,H); x.stroke();
-  x.beginPath(); x.moveTo(0,H/2); x.lineTo(W,H/2); x.stroke();
+  x.strokeStyle = "#0e1622";
+  x.lineWidth = Math.max(1, dpr * 0.8);
+  x.beginPath(); x.moveTo(W / 2, 0); x.lineTo(W / 2, H); x.stroke();
+  x.beginPath(); x.moveTo(0, H / 2); x.lineTo(W, H / 2); x.stroke();
 
-  x.fillStyle = "#00ffd0";
-  for(const p of lissaPoints){
-    const px = W/2 + p[1]*W*0.42;
-    const py = H/2 - p[0]*H*0.42;
-    x.fillRect(px,py,1.5,1.5);
-  }
-
-  // hint diagonal
-  x.strokeStyle = "#1b2a3a"; x.setLineDash([2,4]);
-  x.beginPath(); x.moveTo(W*0.08,H*0.92); x.lineTo(W*0.92,H*0.08); x.stroke();
+  x.strokeStyle = "#1b2a3a";
+  x.setLineDash([2 * dpr, 4 * dpr]);
+  x.beginPath(); x.moveTo(W * 0.08, H * 0.92); x.lineTo(W * 0.92, H * 0.08); x.stroke();
   x.setLineDash([]);
+
+  const dot = Math.max(1.5, 1.5 * dpr);
+  x.fillStyle = "#00ffd0";
+  for (let i = 0; i < lissaCount; i++) {
+    const px = W / 2 + lissaX[i] * W * 0.42;
+    const py = H / 2 - lissaY[i] * H * 0.42;
+    x.fillRect(px, py, dot, dot);
+  }
 }
 
-// correlation meter + RMS + phase estimate
 let corrSmooth = 0;
-function updateCorrelation(){
+let phaseSinSmooth = 0;
+let phaseCosSmooth = 1;
+let hasPhaseEstimate = false;
+
+function updateMetrics() {
   const k = scopeData.k, b = scopeData.b, s = scopeData.s;
-  let sumK=0, sumB=0, sumKB=0, k2=0, b2=0;
-  for(let i=0;i<k.length;i++){
-    sumK += k[i]; sumB += b[i]; sumKB += k[i]*b[i];
-    k2 += k[i]*k[i]; b2 += b[i]*b[i];
-  }
   const N = k.length;
-  const cov = sumKB/N - (sumK/N)*(sumB/N);
-  const stdK = Math.sqrt(k2/N - (sumK/N)**2);
-  const stdB = Math.sqrt(b2/N - (sumB/N)**2);
-  const corr = (stdK>1e-4 && stdB>1e-4) ? cov/(stdK*stdB) : 0;
-  corrSmooth = corrSmooth*0.85 + corr*0.15;
-
-  const bar = document.getElementById("corrBar");
-  // map -1..+1 to 0..100%
-  const pct = (corrSmooth+1)/2 * 100;
-  bar.style.width = pct.toFixed(1)+"%";
-
-  // RMS of sum vs max of either source -> headroom loss
-  let rmsS = 0; for(const v of s) rmsS += v*v; rmsS = Math.sqrt(rmsS/s.length);
-  let rmsK = 0; for(const v of k) rmsK += v*v; rmsK = Math.sqrt(rmsK/k.length);
-  let rmsB = 0; for(const v of b) rmsB += v*v; rmsB = Math.sqrt(rmsB/b.length);
-  const rmsRef = Math.max(rmsK, rmsB, 1e-4);
-  const lossDb = 20*Math.log10(Math.max(rmsS/rmsRef, 1e-3));
-  document.getElementById("headroomLoss").textContent = lossDb.toFixed(1)+" dB";
-  document.getElementById("rmsReadout").textContent = "RMS sum: "+(rmsS*100).toFixed(1)+"%";
-
-  // estimate phase diff via angle of cross-correlation at zero lag (simplified)
-  // Using Hilbert-like approximation: treat fundamental dominance
-  let re=0, im=0;
-  const f = A1_HZ*Math.pow(2,S.bassSemi/12);
-  const w = 2*Math.PI*f/(actx?actx.sampleRate:48000);
-  for(let i=0;i<k.length;i++){
-    re += k[i]*b[i]*Math.cos(w*i);
-    im += k[i]*b[i]*Math.sin(w*i);
+  let sumK = 0, sumB = 0, sumKB = 0, k2 = 0, b2 = 0, s2 = 0;
+  for (let i = 0; i < N; i++) {
+    const kv = k[i], bv = b[i], sv = s[i];
+    sumK += kv; sumB += bv; sumKB += kv * bv;
+    k2 += kv * kv; b2 += bv * bv; s2 += sv * sv;
   }
-  const ang = Math.atan2(im, re) * 180/Math.PI;
-  document.getElementById("phaseDeg").textContent = ang.toFixed(0)+"°";
+  const meanK = sumK / N, meanB = sumB / N;
+  const cov = sumKB / N - meanK * meanB;
+  const varK = Math.max(0, k2 / N - meanK * meanK);
+  const varB = Math.max(0, b2 / N - meanB * meanB);
+  const denom = Math.sqrt(varK * varB);
+  if (denom > 1e-4) {
+    const corr = Math.max(-1, Math.min(1, cov / denom));
+    corrSmooth = corrSmooth * 0.8 + corr * 0.2;
+  }
 
-  // badge
+  document.getElementById("corrBar").style.width = (((corrSmooth + 1) / 2) * 100).toFixed(1) + "%";
+
+  const rmsS = Math.sqrt(s2 / N);
+  const rmsK = Math.sqrt(k2 / N);
+  const rmsB = Math.sqrt(b2 / N);
+  const rmsRef = Math.max(rmsK, rmsB, 1e-4);
+  const gainDb = 20 * Math.log10(Math.max(rmsS / rmsRef, 1e-3));
+  document.getElementById("headroomLoss").textContent = (gainDb >= 0 ? "+" : "") + gainDb.toFixed(1) + " dB";
+  document.getElementById("rmsReadout").textContent = `RMS sum: ${(rmsS * 100).toFixed(1)}%`;
+
+  // Exact Hann-windowed single-bin DFT phase difference at bass fundamental
+  const sr = actx ? actx.sampleRate : 48000;
+  const est = estimateFundamentalPhaseDeg(k, b, currentBassHz(), sr);
+  if (est !== null) {
+    const rad = (est * Math.PI) / 180;
+    phaseCosSmooth = phaseCosSmooth * 0.8 + Math.cos(rad) * 0.2;
+    phaseSinSmooth = phaseSinSmooth * 0.8 + Math.sin(rad) * 0.2;
+    hasPhaseEstimate = true;
+  }
+  if (hasPhaseEstimate) {
+    const smoothedDeg = (Math.atan2(phaseSinSmooth, phaseCosSmooth) * 180) / Math.PI;
+    document.getElementById("phaseDeg").textContent = `${smoothedDeg >= 0 ? "+" : ""}${smoothedDeg.toFixed(0)}°`;
+  }
+
   const badge = document.getElementById("cancellationBadge");
-  let label, color;
-  if(lossDb > -1.5){ label="GOOD"; color="var(--accent)"; }
-  else if(lossDb > -4){ label="PHASEY"; color="var(--warn)"; }
-  else { label="CANCELLING"; color="var(--accent2)"; }
-  badge.textContent = label;
-  badge.style.background = color;
+  if (rmsK < 1e-3 && rmsB < 1e-3) {
+    badge.textContent = "IDLE"; badge.style.background = "var(--dim)";
+  } else if (corrSmooth > 0.35 && gainDb > -1.0) {
+    badge.textContent = "IN PHASE"; badge.style.background = "var(--accent)";
+  } else if (corrSmooth > -0.15 && gainDb > -3.5) {
+    badge.textContent = "PHASEY"; badge.style.background = "var(--warn)";
+  } else {
+    badge.textContent = "CANCELLING"; badge.style.background = "var(--accent2)";
+  }
 }
 
 // ============================================================
 // UI BINDING
 // ============================================================
-function bindSlider(id, valId, fmt, onChange){
+function setPhaseUi(deg) {
+  S.phaseDeg = ((deg % 360) + 360) % 360;
+  document.getElementById("phaseSlider").value = Math.round(S.phaseDeg);
+  document.getElementById("phaseVal").textContent = Math.round(S.phaseDeg) + "°";
+  updateAudioParams();
+}
+
+function setPolarityUi(pol) {
+  S.polarity = pol < 0 ? -1 : 1;
+  const btn = document.getElementById("polBtn");
+  btn.textContent = S.polarity > 0 ? "+ Normal" : "− Inverted";
+  btn.classList.toggle("on", S.polarity < 0);
+  document.getElementById("polVal").textContent = S.polarity > 0 ? "+1" : "−1";
+  updateAudioParams();
+}
+
+function setTimeUi(ms) {
+  S.timeMs = Math.max(0, Math.min(40, ms));
+  document.getElementById("timeSlider").value = S.timeMs.toFixed(1);
+  document.getElementById("timeVal").textContent = S.timeMs.toFixed(1) + " ms";
+  updateAudioParams();
+}
+
+function bindSlider(id, valId, fmt, onChange) {
   const el = document.getElementById(id);
   const v = document.getElementById(valId);
-  el.addEventListener("input", ()=>{
+  el.addEventListener("input", () => {
     const val = parseFloat(el.value);
     v.textContent = fmt(val);
     onChange(val);
   });
 }
 
-bindSlider("phaseSlider","phaseVal", v=>Math.round(v)+"°", v=>{
+bindSlider("phaseSlider", "phaseVal", (v) => Math.round(v) + "°", (v) => {
   S.phaseDeg = v; S.randomPhase = false;
   clearPills("phasePills");
+  updateAudioParams();
 });
-bindSlider("polSlider","polVal", v=> v>0?"+":"−", v=>{ S.polarity = v; });
-bindSlider("timeSlider","timeVal", v=>v.toFixed(1)+"ms", v=>{ S.timeMs = v; });
-bindSlider("kickPitch","kickPitchVal", v=>Math.round(v), v=>{ S.kickPitch = v; });
-bindSlider("bassNote","bassNoteVal", v=>NOTES[Math.round(v)] || "A1", v=>{ S.bassSemi = v; });
-bindSlider("bpmSlider","bpmVal", v=>Math.round(v), v=>{ S.bpm = v; });
-bindSlider("volSlider","volVal", v=>v.toFixed(2), v=>{
-  S.vol = v; if(master) master.gain.setTargetAtTime(v, actx.currentTime, 0.02);
+bindSlider("timeSlider", "timeVal", (v) => v.toFixed(1) + " ms", (v) => {
+  S.timeMs = v; updateAudioParams();
+});
+bindSlider("kickPitch", "kickPitchVal", (v) => Math.round(v) + " Hz", (v) => { S.kickPitch = v; });
+bindSlider("bassNote", "bassNoteVal", (v) => NOTES[Math.round(v)] || "A1", (v) => {
+  S.bassSemi = v; updateAudioParams();
+});
+bindSlider("bpmSlider", "bpmVal", (v) => Math.round(v), (v) => { S.bpm = v; });
+bindSlider("volSlider", "volVal", (v) => v.toFixed(2), (v) => {
+  S.vol = v;
+  if (master && actx) master.gain.setTargetAtTime(v, actx.currentTime, 0.02);
 });
 
-function clearPills(id){
-  document.querySelectorAll("#"+id+" .pill").forEach(p=>p.classList.remove("on"));
+document.getElementById("polBtn").addEventListener("click", () => setPolarityUi(-S.polarity));
+
+function clearPills(id) {
+  document.querySelectorAll("#" + id + " .pill").forEach((p) => p.classList.remove("on"));
 }
 
-document.querySelectorAll("#phasePills .pill").forEach(p=>{
-  p.addEventListener("click", ()=>{
+document.querySelectorAll("#phasePills .pill").forEach((p) => {
+  p.addEventListener("click", () => {
     clearPills("phasePills"); p.classList.add("on");
     const v = p.dataset.phase;
-    if(v==="random"){ S.randomPhase = true; }
-    else { S.randomPhase = false; S.phaseDeg = parseFloat(v)*360;
-      document.getElementById("phaseSlider").value = Math.round(S.phaseDeg);
-      document.getElementById("phaseVal").textContent = Math.round(S.phaseDeg)+"°";
+    if (v === "random") {
+      S.randomPhase = true;
+    } else {
+      S.randomPhase = false;
+      setPhaseUi(parseFloat(v));
     }
   });
 });
-document.querySelectorAll("#kickPills .pill").forEach(p=>{
-  p.addEventListener("click", ()=>{ clearPills("kickPills"); p.classList.add("on"); S.kickKind = p.dataset.kick; });
-});
-document.querySelectorAll("#bassPills .pill").forEach(p=>{
-  p.addEventListener("click", ()=>{ clearPills("bassPills"); p.classList.add("on"); S.bassKind = p.dataset.bass; });
+
+document.querySelectorAll("#patternPills .pill").forEach((p) => {
+  p.addEventListener("click", () => {
+    clearPills("patternPills"); p.classList.add("on");
+    S.pattern = p.dataset.pattern;
+  });
 });
 
-const playBtn = document.getElementById("playBtn");
-playBtn.addEventListener("click", ()=>{ running ? stop() : start(); });
+document.querySelectorAll("#kickPills .pill").forEach((p) => {
+  p.addEventListener("click", () => {
+    clearPills("kickPills"); p.classList.add("on");
+    S.kickKind = p.dataset.kick;
+  });
+});
 
-document.getElementById("soloKick").addEventListener("click", (e)=>{
+document.querySelectorAll("#bassPills .pill").forEach((p) => {
+  p.addEventListener("click", () => {
+    clearPills("bassPills"); p.classList.add("on");
+    S.bassKind = p.dataset.bass;
+  });
+});
+
+document.getElementById("playBtn").addEventListener("click", () => (running ? stop() : start()));
+
+document.getElementById("soloKick").addEventListener("click", (e) => {
   const b = e.currentTarget;
-  if(S.solo==="kick"){ S.solo=null; b.classList.remove("on"); }
-  else { S.solo="kick"; b.classList.add("on"); }
+  if (S.solo === "kick") { S.solo = null; b.classList.remove("on"); }
+  else { S.solo = "kick"; b.classList.add("on"); }
   document.getElementById("soloBass").classList.remove("on");
   applySolo();
 });
-document.getElementById("soloBass").addEventListener("click", (e)=>{
+
+document.getElementById("soloBass").addEventListener("click", (e) => {
   const b = e.currentTarget;
-  if(S.solo==="bass"){ S.solo=null; b.classList.remove("on"); }
-  else { S.solo="bass"; b.classList.add("on"); }
+  if (S.solo === "bass") { S.solo = null; b.classList.remove("on"); }
+  else { S.solo = "bass"; b.classList.add("on"); }
   document.getElementById("soloKick").classList.remove("on");
   applySolo();
 });
-function applySolo(){
-  if(!actx) return;
-  kickGain.gain.setTargetAtTime(S.solo==="bass"?0:1, actx.currentTime, 0.02);
-  bassGain.gain.setTargetAtTime(S.solo==="kick"?0:1, actx.currentTime, 0.02);
-}
 
-document.getElementById("bypassSum").addEventListener("click", (e)=>{
+document.getElementById("bypassSum").addEventListener("click", (e) => {
   S.bypass = !S.bypass;
   e.currentTarget.classList.toggle("on", S.bypass);
+  updateAudioParams();
 });
 
-// keyboard
-window.addEventListener("keydown", (e)=>{
-  if(e.target.tagName==="INPUT") return;
-  if(e.code==="Space"){ e.preventDefault(); running ? stop() : start(); }
-  if(e.key==="k"||e.key==="K"){ document.getElementById("soloKick").click(); }
-  if(e.key==="b"||e.key==="B"){ document.getElementById("soloBass").click(); }
-  if(e.key==="p"||e.key==="P"){ document.getElementById("bypassSum").click(); }
+function runAutoAlign() {
+  if (!actx || !running) return;
+  const sr = actx.sampleRate;
+  const maxLagSamples = Math.round(sr * 0.018); // ~18 ms (~1 cycle @ 55 Hz)
+  const best = findBestLagAndPolarity(scopeData.k, scopeData.b, maxLagSamples);
+  if (best.correlation > 0.1) {
+    S.randomPhase = false;
+    clearPills("phasePills");
+    setPolarityUi(S.polarity * best.polarity);
+    const deltaMs = (best.lagSamples / sr) * 1000;
+    setTimeUi((S.timeMs + deltaMs) % 25);
+  }
+}
+document.getElementById("autoAlignBtn").addEventListener("click", runAutoAlign);
+
+window.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return;
+  if (e.code === "Space") { e.preventDefault(); running ? stop() : start(); }
+  if (e.key === "k" || e.key === "K") document.getElementById("soloKick").click();
+  if (e.key === "b" || e.key === "B") document.getElementById("soloBass").click();
+  if (e.key === "p" || e.key === "P") document.getElementById("bypassSum").click();
+  if (e.key === "a" || e.key === "A") runAutoAlign();
 });
 
-// initial fit
 fitAll();
 </script>
 </body>
